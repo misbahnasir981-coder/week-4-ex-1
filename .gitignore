@@ -1,69 +1,135 @@
-# Prerequisites
-*.d
+#include <iostream>
+#include <string>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+class Employee
+{
+private:
+    string name;
+    int idNumber;
+    string department;
+    string position;
 
-# Precompiled Headers
-*.gch
-*.pch
+public:
+    // Default Constructor
+    Employee()
+    {
+        name = "";
+        idNumber = 0;
+        department = "";
+        position = "";
+    }
 
-# Linker files
-*.ilk
+    // Constructor with all values
+    Employee(string n, int id, string dept, string pos)
+    {
+        setName(n);
+        setIdNumber(id);
+        setDepartment(dept);
+        setPosition(pos);
+    }
 
-# Debugger Files
-*.pdb
+    // Constructor with name and id only
+    Employee(string n, int id)
+    {
+        setName(n);
+        setIdNumber(id);
+        department = "";
+        position = "";
+    }
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
+    // Setters
+    void setName(string n)
+    {
+        name = n;
+    }
 
+    void setIdNumber(int id)
+    {
+        idNumber = id;
+    }
 
-# Fortran module files
-*.mod
-*.smod
+    void setDepartment(string dept)
+    {
+        department = dept;
+    }
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
+    void setPosition(string pos)
+    {
+        position = pos;
 
-# Executables
-*.exe
-*.out
-*.app
+    }
 
-# Build directories
-build/
-Build/
-build-*/
+    // Getters
+    string getName()
+    {
+        return name;
+    }
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+    int getIdNumber()
+    {
+        return idNumber;
+    }
 
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
+    string getDepartment()
+    {
+        return department;
+    }
 
-# vcpkg
-vcpkg_installed/
+    string getPosition()
+    {
+        return position;
+    }
 
-# debug information files
-*.dwo
+    // Display Function
+    void displayData()
+    {
+        cout << "Name: " << getName() << endl;
+        cout << "ID Number: " << getIdNumber() << endl;
+        cout << "Department: " << getDepartment() << endl;
+        cout << "Position: " << getPosition() << endl;
+    }
+};
 
-# test output & cache
-Testing/
-.cache/
+int main()
+{
+    string name, department, position;
+    int id;
+
+    // Employee 1 using constructor with all values
+    cout << "Enter details for Employee 1:" << endl;
+    cout << "Name: ";
+    cin >> name;
+    cout << "ID Number: ";
+    cin >> id;
+    cout << "Department: ";
+    cin >> department;
+    cout << "Position: ";
+    cin >> position;
+
+    Employee emp1 = Employee(name, id, department, position);
+
+    // Employee 2 using constructor with name and ID only
+    cout << "\nEnter details for Employee 2:" << endl;
+    cout << "Name: ";
+    cin >> name;
+    cout << "ID Number: ";
+    cin >> id;
+
+    Employee emp2 = Employee(name, id);
+
+    // Employee 3 using default constructor
+    Employee emp3 = Employee();
+    cout << "\n------------------------------\n";
+    // Display all employee data
+    cout << "\nEmployee 1 Details (using constructor with all values):\n";
+    emp1.displayData();
+
+    cout << "\nEmployee 2 Details (using constructor with name and id values):\n";
+    emp2.displayData();
+
+    cout << "\nEmployee 3 Details (using default constructor):\n";
+    emp3.displayData();
+
+    return 0;
+}
